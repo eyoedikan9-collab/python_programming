@@ -18,12 +18,8 @@ Generate monthly reports
 ***
        
 **What i would be using:**  
-SQLite (as database )    
-SQLAlchemy queries  
-Data structures  
-Error handling  
-Project organization  
-Reporting and aggregation  
+Postgres    
+SQLAlchemy ORM    
 
 
 N/B: Every income or expense is a transaction.
@@ -31,7 +27,7 @@ N/B: Every income or expense is a transaction.
 
 ***
 
-**Transaction attributes are:**  
+**Transaction attributes are(for response):**  
 amount  
 category  
 description    
@@ -81,25 +77,31 @@ Client Receives Response
 ***
 
 
-**Add SQLite Database**
-
-
-Create:
-
-expenses.db
-
 **Table:**
 
-transactions
+Transactions   
+Users
 
-**Columns:**
+**Columns for "Users" table:**  
+user_id  
+full_name  
+email  
+gender  
+age  
+hashed_password  
+(define a relationship with the "Transactions" table)
 
-id  
+
+**Columns for "Transactions" table:**
+
+transaction_id   
+user_id   
 amount  
 category  
 description  
 type  
-date
+date  
+(define a relationship with the "Users" table)
 
 ***
 
@@ -115,7 +117,7 @@ Send data to database.py
         ↓  
 INSERT INTO transactions  
         ↓  
-SQLite stores record  
+Postgres stores record  
         ↓  
 Return: "Transaction added successfully"   
 
@@ -185,7 +187,7 @@ main.py endpoint triggered
 database.py runs:  
 DELETE FROM transactions WHERE id = ?  
         ↓  
-SQLite removes record  
+Postgres removes record  
         ↓  
 Return success message  
 
